@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Force | Loja Virtual</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-area">
+                <img src="images/nike-logo.png" alt="Logotipo Nike" class="nike-logo" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg'">
+                <h1>Air Force</h1>
+            </div>
+            <span class="badge-header">Projeto Demonstrativo</span>
+        </div>
+    </header>
+
+    <main class="main-container">
+        
+        <!-- Seção do Produto Principal -->
+        <section class="product-section">
+            <div class="product-gallery">
+                <div class="main-image-container">
+                    <span class="discount-badge">43% OFF</span>
+                    <img id="productImage" src="images/air-force-branco.jpg" alt="Tênis Air Force Feminino" onerror="this.src='https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80'">
+                </div>
+            </div>
+
+            <div class="product-details">
+                <span class="category-tag">Modelo Casual</span>
+                <h2 id="productTitle">Air Force</h2>
+                
+                <div class="price-box">
+                    <span class="current-price">R$ 459,99</span>
+                    <span class="installment-text">4x de R$ 121,09 sem juros</span>
+                    <span class="secondary-discount">39% OFF aplicado</span>
+                </div>
+
+                <!-- Seletor de Cores -->
+                <div class="option-group">
+                    <label>Cor: <span id="selectedColorName" class="highlight-text">Branco</span></label>
+                    <div class="color-options">
+                        <button class="color-btn active" data-color="Branco" data-design="Branco Clássico" data-img="images/air-force-branco.jpg" style="background: #ffffff; border: 1px solid #ccc;" title="Branco"></button>
+                        <button class="color-btn" data-color="Bege" data-design="Bege Casual" data-img="images/air-force-bege.jpg" style="background: #e3d3c2;" title="Bege"></button>
+                        <button class="color-btn" data-color="Preto" data-design="Preto Street" data-img="images/air-force-preto.jpg" style="background: #111111;" title="Preto"></button>
+                        <button class="color-btn" data-color="Azul" data-design="Azul Fashion" data-img="images/air-force-azul.jpg" style="background: #1a365d;" title="Azul"></button>
+                        <button class="color-btn" data-color="Cinza" data-design="Cinza Premium" data-img="images/air-force-cinza.jpg" style="background: #718096;" title="Cinza"></button>
+                    </div>
+                </div>
+
+                <!-- Seletor de Designs -->
+                <div class="option-group">
+                    <label>Design: <span id="selectedDesignName" class="highlight-text">Branco Clássico</span></label>
+                    <div class="design-options">
+                        <button class="design-btn active" data-design="Branco Clássico" data-color="Branco" data-img="images/air-force-branco.jpg">Branco Clássico</button>
+                        <button class="design-btn" data-design="Bege Casual" data-color="Bege" data-img="images/air-force-bege.jpg">Bege Casual</button>
+                        <button class="design-btn" data-design="Preto Street" data-color="Preto" data-img="images/air-force-preto.jpg">Preto Street</button>
+                        <button class="design-btn" data-design="Azul Fashion" data-color="Azul" data-img="images/air-force-azul.jpg">Azul Fashion</button>
+                        <button class="design-btn" data-design="Cinza Premium" data-color="Cinza" data-img="images/air-force-cinza.jpg">Cinza Premium</button>
+                    </div>
+                </div>
+
+                <!-- Seletor de Tamanhos -->
+                <div class="option-group">
+                    <label>Tamanho (BR): <span id="selectedSizeName" class="highlight-text">Nenhum</span></label>
+                    <div class="size-options">
+                        <button class="size-btn" data-size="34">34</button>
+                        <button class="size-btn" data-size="35">35</button>
+                        <button class="size-btn" data-size="36">36</button>
+                        <button class="size-btn" data-size="37">37</button>
+                        <button class="size-btn" data-size="38">38</button>
+                        <button class="size-btn" data-size="39">39</button>
+                        <button class="size-btn" data-size="40">40</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Descrição do Produto -->
+        <section class="description-section">
+            <h3>Descrição do Produto</h3>
+            <p>Tênis Air Force de modelo casual, desenvolvido para proporcionar conforto e estilo no dia a dia. Disponível em diferentes cores, tamanhos e designs exclusivos.</p>
+        </section>
+
+        <!-- Formulário de Endereço -->
+        <section class="address-section">
+            <h3>Dados de Entrega</h3>
+            <div id="feedbackMessage" class="feedback-msg hidden"></div>
+            <form id="addressForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="cep">CEP</label>
+                        <input type="text" id="cep" placeholder="Digite o CEP" maxlength="9" required>
+                        <span id="cepLoading" class="loading-text hidden">Consultando CEP...</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="rua">Rua / Av.</label>
+                        <input type="text" id="rua" placeholder="Rua ou Avenida" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="numero">Número</label>
+                        <input type="text" id="numero" placeholder="Nº da casa/apto" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bairro">Bairro</label>
+                        <input type="text" id="bairro" placeholder="Bairro" required>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- Botões de Ação -->
+        <section class="action-buttons">
+            <button id="btnSalvar" class="btn btn-secondary">Salvar Produto</button>
+            <button id="btnCancelar" class="btn btn-danger">Cancelar</button>
+            <button id="btnExcluir" class="btn btn-outline">Excluir</button>
+            <button id="btnContinuar" class="btn btn-primary">Salvar e Continuar</button>
+        </section>
+
+        <!-- Resumo da Compra -->
+        <section id="summarySection" class="summary-section hidden">
+            <h3>Resumo da Compra</h3>
+            <div class="summary-card">
+                <div class="summary-info">
+                    <p><strong>Produto:</strong> Air Force</p>
+                    <p><strong>Cor:</strong> <span id="sumColor">-</span></p>
+                    <p><strong>Design:</strong> <span id="sumDesign">-</span></p>
+                    <p><strong>Tamanho:</strong> <span id="sumSize">-</span></p>
+                    <p><strong>Valor Unitário:</strong> R$ 459,99</p>
+                    <p><strong>Valor Final:</strong> <span class="highlight-price">R$ 459,99</span> (4x de R$ 121,09 sem juros)</p>
+                    <p><strong>Endereço de Entrega:</strong> <span id="sumAddress">-</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vitrine Final Apenas com Air Force -->
+        <section class="other-models-section">
+            <h3>Outras Opções de Air Force para Comprar</h3>
+            <div class="models-grid">
+                <div class="model-card">
+                    <img src="images/air-force-branco.jpg" alt="Air Force 1 Low" onerror="this.src='https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=300&q=80'">
+                    <h4>Air Force 1 Low</h4>
+                    <p>Branco Clássico • R$ 459,99</p>
+                </div>
+                <div class="model-card">
+                    <img src="images/air-force-preto.jpg" alt="Air Force 1 Mid" onerror="this.src='https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?auto=format&fit=crop&w=300&q=80'">
+                    <h4>Air Force 1 Mid</h4>
+                    <p>Triple Black • R$ 489,99</p>
+                </div>
+                <div class="model-card">
+                    <img src="images/air-force-bege.jpg" alt="Air Force 1 Shadow" onerror="this.src='https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=300&q=80'">
+                    <h4>Air Force 1 Shadow</h4>
+                    <p>Bege Detalhes • R$ 519,99</p>
+                </div>
+                <div class="model-card">
+                    <img src="images/air-force-azul.jpg" alt="Air Force 1 Pixel" onerror="this.src='https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=300&q=80'">
+                    <h4>Air Force 1 Pixel</h4>
+                    <p>Azul Moderno • R$ 479,99</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- WhatsApp Flutuante -->
+    <a href="#" id="whatsappBtn" class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+        <svg viewBox="0 0 32 32" class="whatsapp-icon">
+            <path fill="#currentColor" d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.737 5.607 2.137 8.048l-2.137 7.802 7.992-2.112c2.38 1.305 5.122 1.992 7.953 1.992 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.333c-2.433 0-4.81-0.654-6.892-1.894l-0.494-0.294-5.118 1.352 1.365-4.992-0.322-0.511c-1.343-2.132-2.051-4.606-2.051-7.144 0-7.363 5.986-13.349 13.349-13.349 7.363 0 13.349 5.986 13.349 13.349s-5.986 13.349-13.349 13.349zM22.27 19.66c-0.364-0.182-2.155-1.063-2.489-1.185-0.334-0.122-0.577-0.182-0.819 0.182s-0.941 1.185-1.154 1.427c-0.212 0.243-0.424 0.273-0.788 0.091-0.364-0.182-1.535-0.565-2.924-1.805-1.081-0.963-1.809-2.152-2.022-2.516s-0.023-0.561 0.159-0.743c0.163-0.163 0.364-0.424 0.546-0.636 0.182-0.212 0.243-0.364 0.364-0.606 0.122-0.243 0.061-0.455-0.030-0.636s-0.819-1.973-1.122-2.702c-0.295-0.709-0.596-0.613-0.819-0.624-0.212-0.011-0.455-0.011-0.697-0.011s-0.636 0.091-0.969 0.455-0.334 0.364-1.275 1.245-1.275 3.037s1.305 3.522 1.487 3.764c0.182 0.243 2.564 3.913 6.213 5.483 0.869 0.375 1.548 0.6 2.079 0.768 0.875 0.278 1.673 0.239 2.301 0.145 0.702-0.105 2.155-0.881 2.459-1.732s0.304-1.579 0.212-1.732c-0.091-0.152-0.334-0.243-0.697-0.425z"></path>
+        </svg>
+    </a>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="social-icons">
+            <a href="#" target="_blank" title="Instagram">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="#" target="_blank" title="Facebook">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <a href="#" target="_blank" title="TikTok">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg>
+            </a>
+        </div>
+        <p>&copy; 2026 Air Force - Projeto Demonstrativo Web. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
